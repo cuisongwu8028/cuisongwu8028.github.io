@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的导航 · cuisongwu8028</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --bg2:#111823;
+    --card:#151d29;
+    --card-hover:#1b2536;
+    --line:#243144;
+    --text:#e6edf6;
+    --muted:#8b9bb0;
+    --accent:#4f9cf9;
+    --accent2:#38d39f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(79,156,249,.18), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(56,211,159,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    min-height:100%;
+    padding:48px 20px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto}
+
+  /* 顶部 */
+  header{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+  .avatar{
+    width:56px;height:56px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;font-weight:700;color:#08121d;letter-spacing:.5px;
+  }
+  .who h1{font-size:22px;font-weight:650;letter-spacing:.3px}
+  .who p{color:var(--muted);font-size:13px;margin-top:4px}
+
+  /* 搜索 */
+  .search{display:flex;gap:10px;margin-bottom:34px}
+  .search input{
+    flex:1;height:46px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg2);color:var(--text);padding:0 16px;font-size:14px;outline:none;
+  }
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,156,249,.15)}
+  .search button{
+    height:46px;padding:0 22px;border-radius:12px;border:0;cursor:pointer;
+    background:var(--accent);color:#06111f;font-weight:650;font-size:14px;
+  }
+  .search button:hover{filter:brightness(1.08)}
+
+  /* 分组 */
+  section{margin-bottom:34px}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+    font-size:13px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;
+  }
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .card{
+    display:flex;align-items:flex-start;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px;text-decoration:none;color:inherit;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .card:hover{background:var(--card-hover);border-color:#33465f;transform:translateY(-2px)}
+  .ico{
+    width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    background:rgba(79,156,249,.12);border:1px solid rgba(79,156,249,.25);
+  }
+  .card .meta{min-width:0}
+  .card .name{font-size:15px;font-weight:600;margin-bottom:4px}
+  .card .desc{font-size:12px;color:var(--muted);line-height:1.5;word-break:break-all}
+  .tag{
+    display:inline-block;margin-top:6px;font-size:11px;padding:2px 7px;border-radius:6px;
+    background:rgba(56,211,159,.12);color:var(--accent2);border:1px solid rgba(56,211,159,.25);
+  }
+
+  footer{
+    margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12px;line-height:1.8;
+  }
+
+  @media (max-width:560px){
+    body{padding:28px 14px 48px}
+    header{gap:12px;margin-bottom:24px}
+    .avatar{width:46px;height:46px;font-size:18px;border-radius:13px}
+    .who h1{font-size:18px}
+    .grid{grid-template-columns:1fr}
+    .search button{padding:0 16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="avatar">CS</div>
+    <div class="who">
+      <h1>我的导航</h1>
+      <p>cuisongwu8028 · 家庭服务 / 开发 / 常用</p>
+    </div>
+  </header>
+
+  <form class="search" onsubmit="return goSearch()">
+    <input id="q" type="search" placeholder="搜索，回车用必应打开…" autocomplete="off">
+    <button type="submit">搜索</button>
+  </form>
+
+  <section>
+    <div class="sec-title">家庭服务</div>
+    <div class="grid">
+      <a class="card" href="http://192.168.1.7:3000" target="_blank" rel="noopener">
+        <div class="ico">🎬</div>
+        <div class="meta">
+          <div class="name">LibreTV</div>
+          <div class="desc">192.168.1.7:3000</div>
+          <span class="tag">仅内网</span>
+        </div>
+      </a>
+      <a class="card" href="http://192.168.1.1" target="_blank" rel="noopener">
+        <div class="ico">🛰️</div>
+        <div class="meta">
+          <div class="name">天翼网关</div>
+          <div class="desc">192.168.1.1 用户登录</div>
+          <span class="tag">仅内网</span>
+        </div>
+      </a>
+      <a class="card" href="http://192.168.1.1:8080" target="_blank" rel="noopener">
+        <div class="ico">⚙️</div>
+        <div class="meta">
+          <div class="name">装维界面</div>
+          <div class="desc">192.168.1.1:8080 DHCP / 静态IP</div>
+          <span class="tag">仅内网</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">开发与部署</div>
+    <div class="grid">
+      <a class="card" href="https://github.com" target="_blank" rel="noopener">
+        <div class="ico">🐙</div>
+        <div class="meta">
+          <div class="name">GitHub</div>
+          <div class="desc">代码仓库 · my-site</div>
+        </div>
+      </a>
+      <a class="card" href="https://vercel.com/dashboard" target="_blank" rel="noopener">
+        <div class="ico">▲</div>
+        <div class="meta">
+          <div class="name">Vercel</div>
+          <div class="desc">部署面板 · 自动发布</div>
+        </div>
+      </a>
+      <a class="card" href="https://dash.cloudflare.com" target="_blank" rel="noopener">
+        <div class="ico">🌐</div>
+        <div class="meta">
+          <div class="name">Cloudflare</div>
+          <div class="desc">DNS · Pages · Tunnel</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">常用</div>
+    <div class="grid">
+      <a class="card" href="https://www.doubao.com" target="_blank" rel="noopener">
+        <div class="ico">🫘</div>
+        <div class="meta">
+          <div class="name">豆包</div>
+          <div class="desc">对话 · 办公</div>
+        </div>
+      </a>
+      <a class="card" href="https://www.feishu.cn" target="_blank" rel="noopener">
+        <div class="ico">📄</div>
+        <div class="meta">
+          <div class="name">飞书</div>
+          <div class="desc">文档 · 消息</div>
+        </div>
+      </a>
+      <a class="card" href="https://cn.bing.com" target="_blank" rel="noopener">
+        <div class="ico">🔍</div>
+        <div class="meta">
+          <div class="name">必应</div>
+          <div class="desc">cn.bing.com</div>
+        </div>
+      </a>
+      <a class="card" href="https://www.bilibili.com" target="_blank" rel="noopener">
+        <div class="ico">📺</div>
+        <div class="meta">
+          <div class="name">哔哩哔哩</div>
+          <div class="desc">bilibili.com</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    家庭服务类地址只有在连上家里 WiFi 时才能打开，外网访问需要另配端口映射或 Cloudflare Tunnel。<br>
+    cuisongwu8028 · 静态托管于 Vercel
+  </footer>
+
+</div>
+
+<script>
+  function goSearch(){
+    var q = document.getElementById('q').value.trim();
+    if(!q) return false;
+    window.open('https://cn.bing.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener');
+    return false;
+  }
+</script>
+</body>
+</html>
